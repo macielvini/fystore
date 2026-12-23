@@ -5,13 +5,15 @@ FastAPI, SQLite, Jinja and vanilla JavaScript, with no login and no real payment
 
 ## Run
 
+Requires Python 3.10 or newer.
+
 ```bash
 make          # creates the venv, installs dependencies and starts the server
 make test     # runs the tests
 make clean    # removes the venv and caches
 ```
 
-Use another port with `make PORT=8001`.
+Use another port with `make PORT=8001`, or another interpreter with `make PYTHON=python3.13` (run `make clean` first if `.venv` already exists).
 
 - Store: http://127.0.0.1:8000
 - Event logs: http://127.0.0.1:8000/logs
