@@ -1,0 +1,11 @@
+<!-- search component: form + results (logic in static/search.js) -->
+<section>
+  <form id="search" role="search">
+    <input id="term" type="search" list="types" placeholder="Buscar produto ou marca" aria-label="Buscar produto ou marca" maxlength="30">
+    <datalist id="types">
+      {%- for type in types %}<option value="{{ type }}"></option>{% endfor -%}
+    </datalist>
+    <button>Buscar</button>
+  </form>
+  <section id="found" hidden><button type="button" id="back">← Voltar</button><h2></h2><div class="grid"></div></section>
+</section>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}FYstore{% endblock %}
+{% block name %}shop{% endblock %}
+
+{% block scripts %}<script src="/static/search.js"></script>{% endblock %}
+
+{% block body %}
+<header>
+  <h1>FYstore</h1>
+  <div class="tools">
+    <select id="who" aria-label="Cliente"></select>
+    <button type="button" id="other">Novo cliente</button>
+    <a href="/logs">Ver logs</a>
+    <a href="/admin">Admin</a>
+  </div>
+</header>
+<p id="msg" role="status"></p>
+
+<div class="split">
+  <div>
+    {% include "_search.html" %}
+    <section id="detail" class="box" hidden></section>
+    <section id="similar" hidden><h2>Parecidos</h2><div class="grid"></div></section>
+    <section id="goes_with" hidden><h2>Combina com este</h2><div class="grid"></div></section>
+    <div class="tabs">
+      <button data-tab="foryou" aria-pressed="true">Para você</button>
+      <button data-tab="catalog" aria-pressed="false">Catálogo</button>
+    </div>
+    <div id="foryou" class="panel">
+      <section id="after_buy" hidden><h2>Complete sua compra <span class="info" tabindex="0" role="img" 
+        title="Produtos recomendados com base nas suas últimas compras" 
+        aria-label="Produtos recomendados com base nas suas últimas compras">ⓘ</span></h2><div class="grid"></div></section>
+      <section id="home"><h2>For you <span class="info" tabindex="0" role="img" 
+        title="Produtos recomendados com base no seu perfil" 
+        aria-label="Produtos recomendados com base no seu perfil">ⓘ</span></h2><div class="grid"></div></section>
+    </div>
+    <section id="catalog" hidden>
+      <nav aria-label="Categorias"></nav>
+      <div class="grid"></div>
+    </section>
+  </div>
+
+  <aside>
+    <section class="box">
+      <h2>Carrinho</h2>
+      <ul id="cart"></ul>
+      <p id="total"></p>
+      <button id="buy">Finalizar compra</button>
+    </section>
+    <section id="with_cart" class="box" hidden><h2>Leve junto</h2><ul></ul></section>
+    <section class="box">
+      <h2>Seu interesse</h2>
+      <div id="bars"></div>
+      <details><summary>Pontos</summary><ul id="points"></ul></details>
+      <details><summary>Motivos do For you</summary><ul id="reasons"></ul></details>
+      <button id="reset">Reiniciar perfil</button>
+    </section>
+  </aside>
+</div>
+{% endblock %}
