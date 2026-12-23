@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Logs de eventos{% endblock %}
+{% block name %}logs{% endblock %}
+
+{% block body %}
+<header>
+  <h1>Logs de eventos</h1>
+  <a href="/">← Voltar à loja</a>
+</header>
+
+<div class="filters">
+  <button data-status="" aria-pressed="true">Todos</button>
+  <button data-status="200" aria-pressed="false">Sucesso</button>
+  <button data-status="400" aria-pressed="false">Falha</button>
+  <input id="client" type="search" placeholder="Filtrar por cliente" aria-label="Filtrar por cliente">
+</div>
+
+<div class="filters" role="group" aria-label="Eventos exibidos">
+  <span>Eventos:</span>
+  {% for action in actions %}<label><input type="checkbox" value="{{ action }}" checked> {{ action }}</label>{% endfor %}
+</div>
+
+<div class="split">
+  <div>
+    <div id="rows"></div>
+    <p id="empty" hidden>Nenhum evento encontrado.</p>
+    <button id="more" hidden>Carregar mais</button>
+  </div>
+  <section id="detail" aria-live="polite">Selecione um evento para ver os detalhes.</section>
+</div>
+{% endblock %}
