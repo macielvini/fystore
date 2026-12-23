@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block name %}admin{% endblock %}
+
+{% block body %}
+<header>
+  <h1>Admin</h1>
+  <a href="/">← Voltar à loja</a>
+</header>
+<nav>
+  <button data-tab="clients" aria-pressed="true">Clientes</button>
+  <button data-tab="products" aria-pressed="false">Produtos</button>
+</nav>
+
+<section id="clients">
+  <div class="bar"><button id="refresh">Atualizar</button></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Cliente</th><th>Eventos</th><th>Falhas</th><th>Interesse</th><th>Carrinho</th><th>Compras</th><th>Último acesso</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="products" hidden>
+  <div class="bar">
+    <input id="filter" type="search" placeholder="Filtrar produtos" aria-label="Filtrar produtos">
+    <button id="new">Novo produto</button>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Tipo</th><th>Marca</th><th>Preço</th><th>Popularidade</th><th>Estoque</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<dialog>
+  <form>
+    <h2></h2>
+    <label>Nome <input name="name" required maxlength="60"></label>
+    <label>Categoria <select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>Tipo <input name="type" required maxlength="30" list="types"></label>
+    <datalist id="types"></datalist>
+    <label>Marca <input name="brand" required maxlength="30"></label>
+    <label>Preço (R$) <input name="price" type="number" required min="0.01" max="1000000" step="0.01"></label>
+    <label>Popularidade (0 a 1) <input name="pop" type="number" required min="0" max="1" step="0.01"></label>
+    <label class="check"><input name="stock" type="checkbox"> Em estoque</label>
+    <p id="error" role="alert"></p>
+    <div class="bar"><button type="button" id="cancel">Cancelar</button><button>Salvar</button></div>
+  </form>
+</dialog>
+{% endblock %}
